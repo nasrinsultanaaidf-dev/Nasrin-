@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer or store admin profile stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Verified account email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer spice order and official money receipt record persisted in Firestore.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique order identifier matching document ID."
+        },
+        "receiptNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 50,
+          "pattern": "^MR-[0-9]{4}-[a-zA-Z0-9_\\-]+$",
+          "description": "Official money receipt identifier."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Recipient full name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "description": "Recipient phone number."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300,
+          "description": "Full delivery address."
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Optional customer delivery notes or instructions."
+        },
+        "deliveryZone": {
+          "type": "string",
+          "enum": ["dhaka", "outside"],
+          "description": "Delivery fee zone."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "bkash", "nagad"],
+          "description": "Selected payment method."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "cod_due"],
+          "description": "Payment settlement state."
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Optional bKash or Nagad transaction ID."
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered spice line items (1 to 20 items)."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Total item subtotal in BDT."
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Delivery charge in BDT."
+        },
+        "total": {
+          "type": "number",
+          "description": "Grand total payable in BDT."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "shipped", "delivered"],
+          "description": "Fulfillment lifecycle status."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Optional customizable order tags (0 to 8 tags, each 1 to 24 characters)."
+        },
+        "feedback": {
+          "type": "object",
+          "description": "Optional customer delivery feedback with rating (1-5), short review text (max 300 chars), and submittedAt timestamp string."
+        },
+        "createdAtDisplay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Formatted Bengali date and time display string."
+        },
+        "createdAtTs": {
+          "type": "number",
+          "description": "Order creation epoch timestamp in milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "orderId",
+        "receiptNumber",
+        "userId",
+        "customerName",
+        "phone",
+        "address",
+        "deliveryZone",
+        "paymentMethod",
+        "paymentStatus",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "status",
+        "createdAtDisplay",
+        "createdAtTs",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profiles isolated per authenticated owner UID and store admin."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Customer spice orders and verified money receipts isolated per owner UID and store admin."
+    }
+  }
+}

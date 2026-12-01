@@ -1,0 +1,6 @@
+{
+  "name": "খাঁটি মসলা — Khati Mosla",
+  "description": "সরাসরি বাংলাদেশের কৃষকদের বাগান থেকে সংগৃহীত, রোদে শুকানো এবং ঐতিহ্যবাহী পাটায় পেষা ১০০% ভেজালমুক্ত খাঁটি মসলা।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
